@@ -1,0 +1,550 @@
+   <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monk Melt Icecream | Zero Sugar, Infinite Bliss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a77b6d',
+                            600: '#8f5f50',
+                            900: '#4a332a',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for extra flair */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flavor-card:hover .flavor-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #8f5f50, #d2bab0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-brand-900 overflow-x-hidden selection:bg-brand-300 selection:text-brand-900">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card border-b-0" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path></svg>
+                    <span class="font-serif text-2xl font-bold text-brand-900 tracking-tight">Monk Melt Icecream</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">Home</a>
+                    <a href="#monk-fruit" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">The Magic</a>
+                    <a href="#flavors" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">Flavors</a>
+                    <a href="#about" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">Our Story</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-brand-900 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-4xl mx-auto reveal">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-200 text-brand-600 text-sm font-semibold tracking-wider mb-6 uppercase border border-brand-300">100% Sugar-Free | Keto Friendly</span>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold text-brand-900 mb-6 leading-tight">
+                    Sweetness Without <br> <span class="text-gradient italic">The Sin.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-brand-600 mb-10 font-light">
+                    Indulge in our ultra-creamy, artisanal ice creams crafted exclusively with pristine, original ingredients and naturally sweetened with the miracle of Monk Fruit.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#flavors" class="bg-brand-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-brand-600 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">Explore Flavors</a>
+                    <a href="#monk-fruit" class="glass-card text-brand-900 px-8 py-4 rounded-full font-semibold hover:bg-white transition-all">Why Monk Fruit?</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative floating elements -->
+        <div class="absolute top-1/2 left-10 text-6xl animate-float opacity-80">🥥</div>
+        <div class="absolute top-1/3 right-20 text-5xl animate-float-delayed opacity-80">🍫</div>
+        <div class="absolute bottom-20 left-1/4 text-6xl animate-float-delayed opacity-80">🌿</div>
+        <div class="absolute bottom-32 right-1/4 text-5xl animate-float opacity-80">☕</div>
+    </section>
+
+    <!-- Monk Fruit Magic Section -->
+    <section id="about" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-[3rem] p-8 md:p-16 overflow-hidden relative reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-900 mb-6">About Us: Students on a Sweet Mission</h2>
+                        <div class="space-y-6 text-lg text-brand-600 font-light leading-relaxed">
+                            <p>
+                                Monk Melt Icecream was born out of a profound frustration right here in Ahmedabad. As students, we loved ice cream but hated the sugar crash, the artificial sweeteners that left a metallic aftertaste, and the guilt that followed a pint of joy.
+                            </p>
+                            <p>
+                                We asked ourselves: <em class="text-brand-900 font-medium">"Can we create the most luxurious, creamy, mind blowing ice cream using only real ingredients, without a single grain of sugar?"</em>
+                            </p>
+                            <p>
+                                The answer lied in ancient wisdom. We discovered Monk Fruit, cultivated for centuries by Buddhist monks. It gave us the pure, clean sweetness we needed. We paired it with premium, unfiltered ingredients to create a functional dessert that nourishes the body and delights the soul.
+                            </p>
+                            <div class="pt-6 border-t border-brand-200 mt-6">
+                                <h3 class="font-bold text-brand-900 mb-3">Our Core Team</h3>
+                                <p class="text-brand-600 mb-1">Keen Andipara, Rishva Patel, Krish Patel, Raj Chaplot</p>
+                                <p class="text-sm font-semibold text-brand-500 uppercase tracking-wider">Student Partners</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-[500px] rounded-3xl overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-200 to-brand-400 p-8 flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
+                            <div class="w-full h-full border-4 border-white/40 rounded-2xl relative overflow-hidden backdrop-blur-sm flex flex-col items-center justify-center text-center p-8 shadow-inner">
+                                <svg class="w-24 h-24 text-white drop-shadow-lg mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                <h3 class="text-3xl font-serif font-bold text-white drop-shadow-md">Four Minds.<br>One Sweet Vision.</h3>
+                                <p class="text-white/90 mt-4 text-lg">Proudly founded in Ahmedabad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="problem" class="py-24 relative z-10 bg-white/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-900 mb-4">The Sugar Dilemma</h2>
+                <p class="max-w-2xl mx-auto text-lg text-brand-600">Identifying the critical flaws in the traditional dessert industry and why a change is absolutely necessary.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="glass-card p-10 rounded-3xl reveal border-l-4 border-l-rose-500">
+                    <h3 class="text-2xl font-bold mb-4 text-brand-900">The Business Process Problem</h3>
+                    <p class="text-brand-600 leading-relaxed mb-4">
+                        The commercial ice cream industry relies entirely on refined sugars, artificial syrups, and chemical stabilizers. This standard business process is designed for maximum shelf life and extreme cost cutting, completely ignoring the health of the consumer.
+                    </p>
+                    <p class="text-brand-600 leading-relaxed">
+                        High sugar consumption is a modern epidemic leading to sudden glucose spikes, lethargy, and long term health complications.
+                    </p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl reveal border-l-4 border-l-amber-500" style="transition-delay: 100ms;">
+                    <h3 class="text-2xl font-bold mb-4 text-brand-900">The Flawed Alternatives</h3>
+                    <p class="text-brand-600 leading-relaxed mb-4">
+                        When consumers seek healthier options, the market offers sugar free products loaded with artificial sweeteners like aspartame or cheap sugar alcohols like erythritol.
+                    </p>
+                    <p class="text-brand-600 leading-relaxed">
+                        These alternatives fail spectacularly. They leave a highly unpleasant metallic aftertaste, cause digestive discomfort, and ruin the authentic creamy texture that makes ice cream enjoyable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-900 mb-4">The Solution: Miracle of Monk Fruit</h2>
+                <p class="max-w-2xl mx-auto text-lg text-brand-600">We banished processed sugar forever. Instead, we use Luo Han Guo (Monk Fruit), an ancient Asian melon known for its profound health benefits and clean, natural sweetness.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl reveal hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Zero Glycemic Impact</h3>
+                    <p class="text-brand-600">Doesn't spike blood sugar levels. Perfect for diabetics, keto dieters, or anyone looking to avoid the dreaded sugar crash. Pure energy, zero slump.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Antioxidant Powerhouse</h3>
+                    <p class="text-brand-600">The sweetness comes from mogrosides, powerful antioxidants that help fight free radicals in the body, promoting radiant skin and overall wellness.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">100% Natural Quality</h3>
+                    <p class="text-brand-600">No erythritol, no stevia aftertaste, no artificial chemicals. Just pure, ancient sweetness extracted naturally from the fruit, keeping our ice cream authentically delicious.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="audience" class="py-24 relative z-10 bg-white/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-900 mb-4">Who We Serve</h2>
+                <p class="max-w-2xl mx-auto text-lg text-brand-600">Our purpose is to provide a guilt free haven for anyone looking to enjoy dessert without the negative consequences.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl reveal text-center hover:bg-brand-50 transition-colors">
+                    <div class="text-5xl mb-4">🏋️</div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-900">Fitness Enthusiasts</h3>
+                    <p class="text-brand-600 text-sm">Gym goers and athletes in Ahmedabad who strictly track their macros, follow Keto diets, and actively avoid empty calories.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal text-center hover:bg-brand-50 transition-colors" style="transition-delay: 100ms;">
+                    <div class="text-5xl mb-4">🩺</div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-900">Medical Diets</h3>
+                    <p class="text-brand-600 text-sm">Diabetics and individuals with specific dietary restrictions who require zero glycemic impact foods but still crave a delicious sweet treat.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal text-center hover:bg-brand-50 transition-colors" style="transition-delay: 200ms;">
+                    <div class="text-5xl mb-4">🧘</div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-900">Mindful Indulgers</h3>
+                    <p class="text-brand-600 text-sm">Everyday dessert lovers looking for premium, clean label alternatives to satisfy their cravings without experiencing the dreaded sugar crash.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-[3rem] p-10 reveal border border-brand-300 bg-brand-100/30">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-900 mb-4">Our Business Model</h2>
+                    <p class="max-w-2xl mx-auto text-lg text-brand-600">A strategic approach to delivering original quality and sustainable growth.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <ul class="space-y-8">
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 shadow-sm text-brand-600 font-bold text-xl">1</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-brand-900 mb-2">Direct to Consumer Platform</h4>
+                                    <p class="text-brand-600">We operate a localized cloud kitchen model in Ahmedabad. Customers order directly through our website, allowing us to maintain extreme quality control and deliver fresh artisanal batches straight to their doors.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 shadow-sm text-brand-600 font-bold text-xl">2</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-brand-900 mb-2">Premium Sourcing Strategy</h4>
+                                    <p class="text-brand-600">By eliminating traditional retail middlemen, we redirect our funds into sourcing the finest original ingredients and pure Monk Fruit extract, ensuring our product superiority.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="space-y-8">
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 shadow-sm text-brand-600 font-bold text-xl">3</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-brand-900 mb-2">Strategic Local Partnerships</h4>
+                                    <p class="text-brand-600">We collaborate with local fitness centers, yoga studios, and health focused cafes across Ahmedabad. Placing our products in these niche locations directly connects us with our target audience.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 shadow-sm text-brand-600 font-bold text-xl">4</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-brand-900 mb-2">Subscription Revenue</h4>
+                                    <p class="text-brand-600">To build customer loyalty and predictable revenue, we offer a weekly healthy dessert subscription box tailored for families and strict diet followers.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="py-24 relative z-10 bg-white/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-6xl font-serif font-bold text-brand-900 mb-4">Our Creative Confections</h2>
+                <p class="max-w-2xl mx-auto text-lg text-brand-600">Meticulously churned using only real, whole ingredients. No fillers, no gums, no sugar. Just unadulterated bliss in every scoop.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-10">
+
+                <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal group flex flex-col h-full border-t-4 border-t-white relative">
+                    <div class="absolute top-0 right-0 bg-white/80 px-4 py-2 rounded-bl-2xl font-bold text-brand-900 shadow-sm z-10 backdrop-blur-md">₹250</div>
+                    <div class="h-48 bg-gradient-to-br from-gray-50 to-gray-200 flex items-center justify-center overflow-hidden">
+                        <div class="text-7xl flavor-icon transition-transform duration-500 drop-shadow-2xl flex gap-2"><span>🍨</span><span>🥥</span></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="uppercase tracking-widest text-xs font-bold text-brand-500 mb-2">Tender Coconut</div>
+                        <h3 class="text-3xl font-serif font-bold text-brand-900 mb-4 group-hover:text-brand-600 transition-colors">Cocopia Cloud</h3>
+                        <p class="text-brand-600 mb-6 flex-grow">A delicate, ethereal experience. We use fresh, young coconut meat straight from the shell to create a cloud like texture that melts on the tongue.</p>
+                        <div class="bg-white/50 rounded-xl p-4 mt-auto">
+                            <h4 class="font-bold text-sm text-brand-900 mb-2 uppercase tracking-wider">Original Ingredients:</h4>
+                            <p class="text-sm text-brand-600 leading-relaxed">Fresh Tender Coconut Meat, Pure Coconut Water, Heavy Cream, Whole Milk, Monk Fruit Extract.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal group flex flex-col h-full border-t-4 border-t-[#4a332a] relative" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 bg-white/80 px-4 py-2 rounded-bl-2xl font-bold text-brand-900 shadow-sm z-10 backdrop-blur-md">₹300</div>
+                    <div class="h-48 bg-gradient-to-br from-[#4a332a] to-[#8f5f50] flex items-center justify-center overflow-hidden">
+                        <div class="text-7xl flavor-icon transition-transform duration-500 drop-shadow-2xl flex gap-2"><span>🍦</span><span>🍫</span></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="uppercase tracking-widest text-xs font-bold text-brand-500 mb-2">Dark Chocolate</div>
+                        <h3 class="text-3xl font-serif font-bold text-brand-900 mb-4 group-hover:text-brand-600 transition-colors">Midnight Monk Cacao</h3>
+                        <p class="text-brand-600 mb-6 flex-grow">Decadent and dangerous. Crafted with single origin dark cocoa to create a rich, profound chocolate experience without the bitterness or sugar crash.</p>
+                        <div class="bg-white/50 rounded-xl p-4 mt-auto">
+                            <h4 class="font-bold text-sm text-brand-900 mb-2 uppercase tracking-wider">Original Ingredients:</h4>
+                            <p class="text-sm text-brand-600 leading-relaxed">Single Origin Dark Cocoa Mass, Heavy Cream, Whole Milk, Monk Fruit Extract, Pinch of Himalayan Pink Salt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal group flex flex-col h-full border-t-4 border-t-emerald-500 relative" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 bg-white/80 px-4 py-2 rounded-bl-2xl font-bold text-brand-900 shadow-sm z-10 backdrop-blur-md">₹350</div>
+                    <div class="h-48 bg-gradient-to-br from-emerald-300 to-emerald-600 flex items-center justify-center overflow-hidden">
+                        <div class="text-7xl flavor-icon transition-transform duration-500 drop-shadow-2xl flex gap-2"><span>🍨</span><span>🌿</span></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="uppercase tracking-widest text-xs font-bold text-brand-500 mb-2">Traditional Paan</div>
+                        <h3 class="text-3xl font-serif font-bold text-brand-900 mb-4 group-hover:text-brand-600 transition-colors">Banaras Bliss</h3>
+                        <p class="text-brand-600 mb-6 flex-grow">A royal Indian palate cleanser reinvented. Refreshing betel leaf notes harmonize with aromatic spices for an exotic, cooling sensation.</p>
+                        <div class="bg-white/50 rounded-xl p-4 mt-auto">
+                            <h4 class="font-bold text-sm text-brand-900 mb-2 uppercase tracking-wider">Original Ingredients:</h4>
+                            <p class="text-sm text-brand-600 leading-relaxed">Fresh Betel Leaves, Sugar Free Gulkand, Fennel Seeds, Cardamom, Heavy Cream, Milk, Monk Fruit Extract.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal group flex flex-col h-full border-t-4 border-t-amber-500 relative">
+                    <div class="absolute top-0 right-0 bg-white/80 px-4 py-2 rounded-bl-2xl font-bold text-brand-900 shadow-sm z-10 backdrop-blur-md">₹350</div>
+                    <div class="h-48 bg-gradient-to-br from-amber-200 to-orange-400 flex items-center justify-center overflow-hidden">
+                        <div class="text-7xl flavor-icon transition-transform duration-500 drop-shadow-2xl flex gap-2"><span>🍦</span><span>🌰</span></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="uppercase tracking-widest text-xs font-bold text-brand-500 mb-2">Roasted Almond & Milk</div>
+                        <h3 class="text-3xl font-serif font-bold text-brand-900 mb-4 group-hover:text-brand-600 transition-colors">Toasted Nirvana</h3>
+                        <p class="text-brand-600 mb-6 flex-grow">The ultimate comfort. We slowly pan roast our milk solids to caramelize the natural dairy sugars, mixing in toasted almonds for a deep, nutty warmth.</p>
+                        <div class="bg-white/50 rounded-xl p-4 mt-auto">
+                            <h4 class="font-bold text-sm text-brand-900 mb-2 uppercase tracking-wider">Original Ingredients:</h4>
+                            <p class="text-sm text-brand-600 leading-relaxed">Slow Roasted Almonds, Caramelized Milk Solids, Heavy Cream, Real Vanilla Bean Pods, Monk Fruit Extract.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal group flex flex-col h-full border-t-4 border-t-stone-600 relative" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 bg-white/80 px-4 py-2 rounded-bl-2xl font-bold text-brand-900 shadow-sm z-10 backdrop-blur-md">₹300</div>
+                    <div class="h-48 bg-gradient-to-br from-stone-400 to-stone-700 flex items-center justify-center overflow-hidden">
+                        <div class="text-7xl flavor-icon transition-transform duration-500 drop-shadow-2xl flex gap-2"><span>🍨</span><span>☕</span></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="uppercase tracking-widest text-xs font-bold text-brand-500 mb-2">Coffee Walnut</div>
+                        <h3 class="text-3xl font-serif font-bold text-brand-900 mb-4 group-hover:text-brand-600 transition-colors">Wakeful Walnut Brew</h3>
+                        <p class="text-brand-600 mb-6 flex-grow">For the sophisticated palate. Cold brewed Arabica espresso infused into rich cream, generously studded with buttery, toasted walnuts.</p>
+                        <div class="bg-white/50 rounded-xl p-4 mt-auto">
+                            <h4 class="font-bold text-sm text-brand-900 mb-2 uppercase tracking-wider">Original Ingredients:</h4>
+                            <p class="text-sm text-brand-600 leading-relaxed">100% Arabica Espresso Beans, Toasted Earthy Walnuts, Heavy Cream, Whole Milk, Monk Fruit Extract.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="flavor-card glass-card rounded-3xl overflow-hidden reveal flex flex-col h-full border-2 border-dashed border-brand-400 justify-center items-center text-center p-8 bg-brand-50/50 hover:bg-white/60 transition-colors cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 bg-brand-200 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-brand-900 mb-2">Request a Flavor</h3>
+                    <p class="text-brand-600">Have a guilt free dream flavor? Tell us what we should churn next!</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-24 relative z-10 bg-brand-900 text-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Contact Us</h2>
+                    <p class="text-brand-200 text-lg mb-10 font-light">
+                        Have a question about our ingredients? Want to partner with our student team? Or simply looking to place a bulk order in Ahmedabad? We would love to hear from you.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-800 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-brand-300 uppercase tracking-wider font-bold">Call Us</p>
+                                <p class="text-xl text-white">8686002100</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-800 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-brand-300 uppercase tracking-wider font-bold">Location</p>
+                                <p class="text-xl text-white">Ahmedabad, Gujarat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <form class="bg-brand-50 rounded-3xl p-8 text-brand-900 shadow-xl">
+                        <h3 class="text-2xl font-bold mb-6">Send a Message</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Full Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" placeholder="Your Phone Number">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="button" class="w-full bg-brand-900 text-white font-bold py-4 rounded-xl hover:bg-brand-600 transition-colors">Submit Inquiry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-brand-200 py-16 border-t border-brand-600 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <svg class="w-8 h-8 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path></svg>
+                        <span class="font-serif text-3xl font-bold text-white">Monk Melt Icecream</span>
+                    </div>
+                    <p class="text-brand-300 max-w-sm mb-6 font-light">
+                        Changing the way the world eats dessert. 100% natural, sugar free, monk fruit sweetened ice cream.
+                    </p>
+                    <div class="flex space-x-4">
+                        <!-- Social Icons -->
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Navigation Tabs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#problem" class="hover:text-white transition-colors">The Problem</a></li>
+                        <li><a href="#solution" class="hover:text-white transition-colors">The Solution</a></li>
+                        <li><a href="#audience" class="hover:text-white transition-colors">Audience</a></li>
+                        <li><a href="#business" class="hover:text-white transition-colors">Business Model</a></li>
+                        <li><a href="#flavors" class="hover:text-white transition-colors">Our Flavors</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Reach Us</h4>
+                    <ul class="space-y-2 text-brand-300">
+                        <li>Phone: 8686002100</li>
+                        <li>Ahmedabad, Gujarat</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-brand-800 mt-12 pt-8 text-center text-sm text-brand-400">
+                <p>&copy; 2026 Monk Melt Icecream Inc. All rights reserved. Pure bliss guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for animations -->
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Navbar blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'bg-white/80');
+                navbar.classList.remove('border-b-0');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-white/80');
+                navbar.classList.add('border-b-0');
+            }
+        });
+    </script>
+</body>
+</html>
